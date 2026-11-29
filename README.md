@@ -46,11 +46,36 @@ Aplicar estrategias de integración y despliegue continuo (**CI/CD**) mediante e
 
 ---
 
+## 🚀 Cómo Ejecutar el Proyecto
+
+> Requisitos: **Docker Desktop abierto** y **Git**. Todos los comandos se ejecutan **dentro de la carpeta del repositorio**.
+
+```powershell
+git clone https://github.com/mmjacho/gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d.git
+cd gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d
+docker compose -f jenkins/docker-compose.yml up -d --build
+docker exec jenkins-grupo-d cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+1. Abrir <http://localhost:8080>, pegar la contraseña, instalar los plugins sugeridos y crear el usuario.
+2. Crear un job **Pipeline** → *Pipeline script from SCM* → Git → este repositorio → rama `*/main` → `Jenkinsfile`.
+3. **Construir ahora** y verificar la app en <http://localhost:5000/health>.
+
+📘 Paso a paso completo y **próximos pasos**: [`docs/GUIA-EJECUCION-Y-PROXIMOS-PASOS.md`](docs/GUIA-EJECUCION-Y-PROXIMOS-PASOS.md)
+
+---
+
 ## 🛠️ Orden y Procedimiento del Proyecto
 
 ### 1. Configuración Inicial
 - Instalar **Jenkins** en un entorno local o en una instancia en la nube, con los plugins necesarios.
 - Configurar este repositorio en **GitHub** con código fuente, pruebas unitarias y el archivo declarativo `Jenkinsfile`.
+
+> ✅ **Implementado.** Guía paso a paso en [`docs/01-configuracion-inicial.md`](docs/01-configuracion-inicial.md).
+>
+> ```bash
+> docker compose -f jenkins/docker-compose.yml up -d --build   # Jenkins en http://localhost:8080
+> ```
 
 ### 2. Creación del Pipeline (`Jenkinsfile`)
 Definir e implementar las siguientes etapas automatizadas:
@@ -75,7 +100,7 @@ Definir e implementar las siguientes etapas automatizadas:
 
 | Entregable | Descripción | Estado |
 | :--- | :--- | :-: |
-| **Repositorio GitHub** | Código fuente, pruebas unitarias y `Jenkinsfile` | 🚧 En desarrollo (repositorio inicializado) |
+| **Repositorio GitHub** | Código fuente, pruebas unitarias y `Jenkinsfile` | ✅ Configuración inicial completa |
 | **Pipeline Funcional** | Ejecución exitosa en Jenkins (Build, Test, Deploy) con Webhook y notificaciones | ⏳ Pendiente |
 | **Video en YouTube** | Evidencia en video de la secuencia de pasos y ejecución del pipeline | ⏳ Pendiente |
 | **Informe Técnico (PDF)** | Documento de 3–5 páginas con arquitectura, capturas, versiones y problemas/soluciones | ⏳ Pendiente |
@@ -87,11 +112,13 @@ Definir e implementar las siguientes etapas automatizadas:
 ```text
 gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d/
 ├── README.md               # Documentación general, integrantes y enlace al video de YouTube
-├── Jenkinsfile             # Definición del pipeline CI/CD (Build, Test, Deploy) [Por implementar]
-├── Dockerfile              # Contenedor para despliegue automatizado [Por implementar]
-├── src/                    # Código fuente del proyecto [Por implementar]
-├── tests/                  # Pruebas unitarias [Por implementar]
-└── docs/                   # Informe técnico (PDF) y capturas de evidencia [Por implementar]
+├── Jenkinsfile             # Pipeline CI/CD declarativo (Checkout, Build, Test, Deploy)
+├── Dockerfile              # Imagen de despliegue de la aplicación
+├── requirements.txt        # Dependencias Python (Flask, pytest)
+├── src/                    # Código fuente: calculadora.py (lógica) y app.py (API Flask)
+├── tests/                  # Pruebas unitarias con pytest
+├── jenkins/                # Dockerfile, plugins.txt y docker-compose.yml para levantar Jenkins
+└── docs/                   # Guías, informe técnico (PDF) y capturas de evidencia
 ```
 
 ---

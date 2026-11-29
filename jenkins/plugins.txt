@@ -1,0 +1,17 @@
+# Plugins necesarios para el pipeline CI/CD del Grupo D
+# Pipeline declarativo y visualización
+workflow-aggregator
+pipeline-stage-view
+timestamper
+# Integración con Git / GitHub (checkout y Webhooks)
+git
+github
+github-branch-source
+credentials-binding
+# Despliegue con Docker
+docker-workflow
+# Resultados de pruebas
+junit
+# Notificaciones
+mailer
+email-ext
