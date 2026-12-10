@@ -26,9 +26,9 @@ $webhookUrl = "$publicBaseUrl/github-webhook/"
 Write-Host ">>> URL pública de Jenkins : $publicBaseUrl" -ForegroundColor Green
 Write-Host ">>> Endpoint del Webhook   : $webhookUrl" -ForegroundColor Green
 
-# Verificar si ya existe un webhook apuntando a /github-webhook/
+# Verificar si ya existe un webhook de Cloudflare Tunnel (sin tocar webhooks de otros integrantes como ngrok)
 $existingHooks = gh api "repos/$Repo/hooks" | ConvertFrom-Json
-$jenkinsHook = $existingHooks | Where-Object { $_.config.url -like "*/github-webhook/" } | Select-Object -First 1
+$jenkinsHook = $existingHooks | Where-Object { $_.config.url -like "*trycloudflare.com/github-webhook/" } | Select-Object -First 1
 
 $payload = @{
     name   = "web"
