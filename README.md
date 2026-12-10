@@ -98,6 +98,7 @@ Servicios disponibles localmente:
 Cualquier `git push origin main` dispara automáticamente el pipeline en Jenkins, ejecuta **Build -> Test -> Deploy**, despliega la nueva versión en `http://localhost:3000` y envía el correo de notificación a `http://localhost:8025`.
 
 ---
+### Prueba webhook repositorio grupal
 
 ## 📂 Estructura del Repositorio
 
