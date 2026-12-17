@@ -11,16 +11,16 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-Write-Host ">>> Buscando URL HTTPS pública en los logs del contenedor '$TunnelContainer'..." -ForegroundColor Cyan
-$logs = docker logs $TunnelContainer 2>&1 | Out-String
-$match = [regex]::Match($logs, "https://[a-z0-9-]+\.trycloudflare\.com")
+Write-Host ">>> Buscando URL HTTPS pública más reciente en los logs del contenedor '$TunnelContainer'..." -ForegroundColor Cyan
+$logs = docker logs --tail 100 $TunnelContainer 2>&1 | Out-String
+$matches = [regex]::Matches($logs, "https://[a-z0-9-]+\.trycloudflare\.com")
 
-if (-not $match.Success) {
+if ($matches.Count -eq 0) {
     Write-Error "No se encontró aún la URL de Cloudflare Tunnel. Espere unos segundos y ejecute nuevamente."
     exit 1
 }
 
-$publicBaseUrl = $match.Value
+$publicBaseUrl = $matches[$matches.Count - 1].Value
 $webhookUrl = "$publicBaseUrl/github-webhook/"
 
 Write-Host ">>> URL pública de Jenkins : $publicBaseUrl" -ForegroundColor Green
