@@ -142,15 +142,3 @@ gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d/
 | **Pipeline Funcional + Webhook + Notificaciones** | Ejecución automatizada `Build -> Test -> Deploy` disparada por Webhook GitHub + correo SMTP | ✅ Completado |
 | **Informe Técnico (PDF, 7 páginas)** | Arquitectura, 9 capturas reales, versiones exactas, 7 problemas/soluciones, referencias y enlace a YouTube | ✅ Completado |
 | **Video en YouTube** | Demostración interactiva en vivo (`v1.1.0 → v1.2.0`, Build #4): https://youtu.be/j8MjY1vOQVk | ✅ Publicado |
-
----
-
-## 📊 Rúbrica de Evaluación
-
-| Criterio | Excelente (3 pts) | Bueno (2 pts) | Regular (1 pt) | Deficiente (0 pts) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Configuración de Jenkins** | Jenkins instalado y configurado correctamente con todos los plugins necesarios. | Configuración funcional pero con plugins faltantes o ajustes menores. | Configuración básica lograda, pero con errores en plugins o conexiones. | Jenkins no funciona o falta la mayoría de los plugins esenciales. |
-| **Pipeline CI/CD** | Pipeline completo con etapas de build, test y deploy, totalmente automatizado. | Pipeline funcional pero con una etapa incompleta (e.g., deploy manual). | Pipeline ejecutable pero con errores en pruebas o despliegue. | Pipeline no ejecuta las etapas críticas (build/test/deploy). |
-| **Integración con GitHub** | Webhooks configurados correctamente para trigger automático y notificaciones. | Webhooks configurados pero sin notificaciones o triggers inconsistentes. | Configuración parcial; requiere intervención manual para ejecutar. | Sin integración con GitHub. |
-| **Informe Técnico** | Documento detallado con explicaciones claras, problemas/soluciones y evidencia en YouTube. | Informe completo con video de YouTube pero con falta de profundidad en algunos aspectos. | Informe básico con video de YouTube pero con omisiones importantes. | Informe incompleto o sin evidencia del pipeline. |
-| **Calidad del Código** | Código bien estructurado, con pruebas unitarias y comentarios explicativos. | Código funcional pero con pruebas limitadas o falta de comentarios. | Código funciona pero es confuso o sin pruebas. | Código incompleto o con errores graves. |
