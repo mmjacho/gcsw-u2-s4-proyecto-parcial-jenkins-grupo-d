@@ -11,8 +11,8 @@
 
 ## 🎥 Video de Entrega (YouTube)
 
-> **Enlace al video de evidencia:** *(Pendiente de publicar — pegar aquí el enlace de YouTube)*  
-> `https://youtu.be/PENDIENTE`
+> **Enlace al video de evidencia (5 min 55 seg · Full HD 1080p):**  
+> 👉 https://youtu.be/j8MjY1vOQVk
 
 El video documenta la secuencia completa de pasos y la ejecución exitosa del pipeline en Jenkins:
 - Configuración de **Jenkins LTS** con plugins esenciales (Git, GitHub, Pipeline, Stage View, JUnit, Email-ext, JCasC).
@@ -125,9 +125,11 @@ gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d/
 │       ├── Dockerfile                 # Jenkins LTS + Docker CLI + Node.js 22 + plugins
 │       ├── plugins.txt                # Lista de plugins CI/CD instalados automáticamente
 │       └── casc.yaml                  # Configuración como código (JCasC + Job DSL)
+├── Danna-Vera.md                      # Registro de aporte individual (PR #3)
+├── Jefferson-Anchundia.md             # Registro de aporte individual (PR #4)
 └── docs/
-    ├── Informe-Tecnico-CI-CD-Jenkins-Grupo-D.pdf   # Informe técnico completo (3–5 páginas)
-    └── capturas/                      # Evidencias reales del pipeline, Webhook, JUnit y despliegue
+    ├── Informe-Tecnico-CI-CD-Jenkins-Grupo-D.pdf   # Informe técnico unificado (7 páginas)
+    └── capturas/                      # 9 evidencias reales del pipeline, Webhook, JUnit, Mailpit y Gmail
 ```
 
 ---
@@ -138,8 +140,8 @@ gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d/
 | :--- | :--- | :-: |
 | **Código Fuente + `Jenkinsfile`** | Aplicación web/API comentada, 13 pruebas unitarias/integración, `Dockerfile` y `Jenkinsfile` | ✅ Completado |
 | **Pipeline Funcional + Webhook + Notificaciones** | Ejecución automatizada `Build -> Test -> Deploy` disparada por Webhook GitHub + correo SMTP | ✅ Completado |
-| **Informe Técnico (PDF, 3–5 páginas)** | Arquitectura, capturas reales, versiones exactas, problemas y soluciones | ✅ Completado |
-| **Video en YouTube** | Evidencia audiovisual de la secuencia completa de pasos (enlace en la parte superior) | 🎬 Listo para grabar |
+| **Informe Técnico (PDF, 7 páginas)** | Arquitectura, 9 capturas reales, versiones exactas, 7 problemas/soluciones, referencias y enlace a YouTube | ✅ Completado |
+| **Video en YouTube** | Demostración interactiva en vivo (`v1.1.0 → v1.2.0`, Build #4): https://youtu.be/j8MjY1vOQVk | ✅ Publicado |
 
 ---
 
